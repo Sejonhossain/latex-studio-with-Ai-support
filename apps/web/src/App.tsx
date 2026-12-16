@@ -45,7 +45,7 @@ export function App() {
       <TopBar compact={compact} />
       <main className="flex min-h-0 min-w-0 flex-1 flex-col">
         {project ? (compact ? <CompactLayout twoUp={width >= 720} /> : <WideLayout />) : <Welcome />}
-        {project && <StatusPanel />}
+        {project && !compact && <StatusPanel />}
       </main>
       <Dialogs />
       <AskHost />
@@ -122,6 +122,7 @@ function CompactLayout({ twoUp }: { twoUp: boolean }) {
         <section className={`min-h-0 min-w-0 flex-1 ${current === "pdf" || (twoUp && current === "editor") ? "" : "hidden"}`}><PdfViewer /></section>
         <section className={`min-h-0 min-w-0 flex-1 ${current === "ai" ? "" : "hidden"}`}><AiPanel /></section>
       </div>
+      <StatusPanel />
       <nav className="flex h-14 flex-none border-t border-line bg-bg pb-[env(safe-area-inset-bottom)]">
         {tabs.map((t) => (
           <button key={t.id} onClick={() => patch({ mobilePane: t.id })} className={`flex flex-1 flex-col items-center justify-center gap-0.5 text-[11px] ${current === t.id ? "text-teal" : "text-dim"}`}>
