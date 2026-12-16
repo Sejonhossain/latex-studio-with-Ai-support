@@ -71,7 +71,7 @@ describe("synctex", () => {
 
 describe("log parser", () => {
   it("reads pages and has no errors for a clean log", () => {
-    const log = parseTexLog(fx("small.log").toString("latin1"));
+    const log = parseTexLog(fx("small-log.txt").toString("latin1"));
     expect(log.errors).toBe(0);
     expect(log.pages).toBe(1);
   });
