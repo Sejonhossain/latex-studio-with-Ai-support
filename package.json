@@ -1,0 +1,21 @@
+{
+  "name": "latex-studio",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "packageManager": "pnpm@10.28.0",
+  "scripts": {
+    "dev": "pnpm --parallel --filter @latex-studio/web --filter @latex-studio/compile-server dev",
+    "dev:web": "pnpm --filter @latex-studio/web dev",
+    "dev:server": "pnpm --filter @latex-studio/compile-server dev",
+    "dev:desktop": "pnpm --filter @latex-studio/desktop tauri dev",
+    "build": "pnpm -r build",
+    "build:web": "pnpm --filter @latex-studio/web build",
+    "build:desktop": "pnpm --filter @latex-studio/desktop tauri build",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "LaTeX Studio",
+  "version": "0.1.0",
+  "identifier": "app.latexstudio.desktop",
+  "build": {
+    "frontendDist": "../../web/dist",
+    "devUrl": "http://localhost:5173",
+    "beforeDevCommand": "pnpm --filter @latex-studio/web dev",
+    "beforeBuildCommand": "pnpm --filter @latex-studio/web build"
+  },
+  "app": {
+    "withGlobalTauri": false,
+    "windows": [
+      {
+        "title": "LaTeX Studio",
+        "width": 1440,
+        "height": 900,
+        "minWidth": 360,
+        "minHeight": 480,
+        "resizable": true,
+        "backgroundColor": "#0B0C0E"
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; worker-src 'self' blob:; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self' ipc: http://ipc.localhost https://api.anthropic.com https://api.openai.com https://api.perplexity.ai"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.icns", "icons/icon.ico"],
+    "category": "Productivity",
+    "shortDescription": "LaTeX editor with AI",
+    "longDescription": "Write LaTeX with a live PDF preview, click-to-code SyncTeX and an AI assistant that uses your own API key."
+  }
+}

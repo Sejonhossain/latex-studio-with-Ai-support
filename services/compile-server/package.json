@@ -1,0 +1,28 @@
+{
+  "name": "@latex-studio/compile-server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Local compile server for the web version of LaTeX Studio. Runs TeX on your own machine.",
+  "bin": {
+    "latex-studio-server": "./dist/server.js"
+  },
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "start": "tsx src/server.ts",
+    "build": "esbuild src/server.ts --bundle --platform=node --format=esm --target=node20 --outfile=dist/server.js",
+    "typecheck": "tsc -p . --noEmit",
+    "test": "vitest run",
+    "compile-zip": "tsx scripts/compile-zip.ts"
+  },
+  "dependencies": {
+    "@latex-studio/core": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "esbuild": "^0.25.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.4"
+  }
+}
